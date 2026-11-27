@@ -55,6 +55,18 @@ TXT,
       <span class="hl-property">-</span> <span class="hl-property">{</span> <span class="hl-keyword">title</span><span class="hl-property">:</span> &quot;<span class="hl-value">a</span>&quot;, <span class="hl-keyword">link</span>: &quot;<span class="hl-value">prop</span>&quot; <span class="hl-property">}</span>
     <span class="hl-keyword">runs-on</span><span class="hl-property">:</span> $<span class="hl-value">{{</span><span class="hl-property"> matrix.os </span><span class="hl-value">}}</span>
 TXT],
+            'keys with dots, at signs and backslashes' => [<<<'TXT'
+when@test:
+    cache.app: ~
+    App\Service\Mailer: ~
+    title: "a.b@c: d"  # e.f: g
+TXT,
+            <<<'TXT'
+<span class="hl-keyword">when@test</span><span class="hl-property">:</span>
+    <span class="hl-keyword">cache.app</span><span class="hl-property">:</span> ~
+    <span class="hl-keyword">App\Service\Mailer</span><span class="hl-property">:</span> ~
+    <span class="hl-keyword">title</span><span class="hl-property">:</span> &quot;<span class="hl-value">a.b@c: d</span>&quot;  <span class="hl-comment"># e.f: g</span>
+TXT],
         ];
     }
 }

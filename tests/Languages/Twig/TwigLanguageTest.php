@@ -40,6 +40,28 @@ class TwigLanguageTest extends TestCase
             ['{% cache "cache key" %}', '<span class="hl-injection">{% <span class="hl-keyword">cache</span> &quot;<span class="hl-value">cache key</span>&quot; %}</span>'],
             ['{{ "<b>foobar</b>"|data_uri(mime="text/html", parameters={charset: "ascii"}) }}', '<span class="hl-injection">{{ &quot;<span class="hl-value">&lt;b&gt;foobar&lt;/b&gt;</span>&quot;|<span class="hl-property">data_uri</span>(<span class="hl-property">mime</span>=&quot;<span class="hl-value">text/html</span>&quot;, <span class="hl-property">parameters</span>={<span class="hl-property">charset</span>: &quot;<span class="hl-value">ascii</span>&quot;}) }}</span>'],
             ['{{- block(outerBlocks.content) -}}', '<span class="hl-injection">{{- <span class="hl-property">block</span>(outerBlocks.<span class="hl-property">content</span>) -}}</span>'],
+            'components' => [
+                <<<'TXT'
+{% props size = 'md' %}
+<twig:UI:Card class="mb-4">
+    <twig:block name="header">{{ title }}</twig:block>
+    <twig:UI:Button variant="outline" :disabled="busy" />
+    <div>x</div>
+</twig:UI:Card>
+TXT,
+                <<<'TXT'
+<span class="hl-injection">{% <span class="hl-keyword">props</span> size = '<span class="hl-value">md</span>' %}</span>
+&lt;<span class="hl-keyword">twig:UI:Card</span> <span class="hl-property">class</span>=&quot;mb-4&quot;&gt;
+    &lt;<span class="hl-keyword">twig:block</span> <span class="hl-property">name</span>=&quot;header&quot;&gt;<span class="hl-injection">{{ title }}</span>&lt;/<span class="hl-keyword">twig:block</span>&gt;
+    &lt;<span class="hl-keyword">twig:UI:Button</span> <span class="hl-property">variant</span>=&quot;outline&quot; <span class="hl-property">:disabled</span>=&quot;busy&quot; /&gt;
+    &lt;<span class="hl-keyword">div</span>&gt;x&lt;/<span class="hl-keyword">div</span>&gt;
+&lt;/<span class="hl-keyword">twig:UI:Card</span>&gt;
+TXT,
+            ],
+            ["{% component 'Alert' with { type: 'info' } %}{% endcomponent %}", '<span class="hl-injection">{% <span class="hl-keyword">component</span> \'<span class="hl-value">Alert</span>\' <span class="hl-keyword">with</span> { <span class="hl-property">type</span>: \'<span class="hl-value">info</span>\' } %}</span><span class="hl-injection">{% <span class="hl-keyword">endcomponent</span> %}</span>'],
+            ["{% set alert = component('Alert') %}", '<span class="hl-injection">{% <span class="hl-keyword">set</span> alert = <span class="hl-property">component</span>(\'<span class="hl-value">Alert</span>\') %}</span>'],
+            ['{# <twig:Alert> #}', '<span class="hl-comment">{# &lt;twig:Alert&gt; #}</span>'],
+            ["{% set tag = '<twig:Alert>' %}", '<span class="hl-injection">{% <span class="hl-keyword">set</span> tag = \'<span class="hl-value">&lt;twig:Alert&gt;</span>\' %}</span>'],
         ];
     }
 }

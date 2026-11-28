@@ -9,6 +9,7 @@ use Tempest\Highlight\Languages\Html\HtmlLanguage;
 use Tempest\Highlight\Languages\Twig\Injections\TwigEchoInjection;
 use Tempest\Highlight\Languages\Twig\Injections\TwigTagInjection;
 use Tempest\Highlight\Languages\Twig\Patterns\TwigCommentPattern;
+use Tempest\Highlight\Languages\Twig\Patterns\TwigComponentTagPattern;
 
 class TwigLanguage extends HtmlLanguage
 {
@@ -34,6 +35,7 @@ class TwigLanguage extends HtmlLanguage
         return [
             ...parent::getPatterns(),
             new TwigCommentPattern(),
+            new TwigComponentTagPattern(),
         ];
     }
 }

@@ -69,11 +69,20 @@ TXT,
         ];
     }
 
-    public function test_at_rule_pattern_handles_long_unterminated_input(): void
+    #[DataProvider('provide_at_rule_pattern_handles_long_unterminated_input_cases')]
+    public function test_at_rule_pattern_handles_long_unterminated_input(string $content): void
     {
-        $match = new CssAtRulePattern()->match(str_repeat('@layer a, ', 1_000));
+        $match = new CssAtRulePattern()->match($content);
 
         $this->assertSame(PREG_NO_ERROR, preg_last_error(), preg_last_error_msg());
         $this->assertSame([], $match['match']);
+    }
+
+    public static function provide_at_rule_pattern_handles_long_unterminated_input_cases(): iterable
+    {
+        return [
+            'one at-rule' => ['@layer ' . str_repeat('a, ', 1_000)],
+            'many at-rules' => [str_repeat('@a ', 50_000)],
+        ];
     }
 }

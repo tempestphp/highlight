@@ -29,7 +29,7 @@ final readonly class CssAtRulePattern implements Pattern
 
     public function getPattern(): string
     {
-        return '(?<![^\s{};])(?<match>@(?!import\b)[\w-]+)(?=[\s;])(?=[^{};]*;)';
+        return '(?<![^\s{};])(?<match>@(?!import\b)[\w-]+)(?=[\s;])(?=[^{};]{0,1000};)';
     }
 
     public function getTokenType(): TokenTypeEnum

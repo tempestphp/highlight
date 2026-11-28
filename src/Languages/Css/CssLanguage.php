@@ -6,6 +6,7 @@ namespace Tempest\Highlight\Languages\Css;
 
 use Override;
 use Tempest\Highlight\Languages\Base\BaseLanguage;
+use Tempest\Highlight\Languages\Css\Patterns\CssAtRulePattern;
 use Tempest\Highlight\Languages\Css\Patterns\CssAttributePattern;
 use Tempest\Highlight\Languages\Css\Patterns\CssCommentPattern;
 use Tempest\Highlight\Languages\Css\Patterns\CssFunctionPattern;
@@ -36,6 +37,7 @@ class CssLanguage extends BaseLanguage
             ...parent::getPatterns(),
             new CssMediaQueryPattern(),
             new CssImportPattern(),
+            new CssAtRulePattern(),
             new CssCommentPattern(),
             new CssSelectorPattern(),
             new CssAttributePattern(),

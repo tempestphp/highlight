@@ -40,6 +40,13 @@ class TwigLanguageTest extends TestCase
             ['{% cache "cache key" %}', '<span class="hl-injection">{% <span class="hl-keyword">cache</span> &quot;<span class="hl-value">cache key</span>&quot; %}</span>'],
             ['{{ "<b>foobar</b>"|data_uri(mime="text/html", parameters={charset: "ascii"}) }}', '<span class="hl-injection">{{ &quot;<span class="hl-value">&lt;b&gt;foobar&lt;/b&gt;</span>&quot;|<span class="hl-property">data_uri</span>(<span class="hl-property">mime</span>=&quot;<span class="hl-value">text/html</span>&quot;, <span class="hl-property">parameters</span>={<span class="hl-property">charset</span>: &quot;<span class="hl-value">ascii</span>&quot;}) }}</span>'],
             ['{{- block(outerBlocks.content) -}}', '<span class="hl-injection">{{- <span class="hl-property">block</span>(outerBlocks.<span class="hl-property">content</span>) -}}</span>'],
+            ['{% if user is not null %}', '<span class="hl-injection">{% <span class="hl-keyword">if</span> user <span class="hl-keyword">is</span> <span class="hl-keyword">not</span> null %}</span>'],
+            ["{% include 'card.html.twig' with { title: 'x' } only %}", '<span class="hl-injection">{% <span class="hl-keyword">include</span> \'<span class="hl-value">card.html.twig</span>\' <span class="hl-keyword">with</span> { <span class="hl-property">title</span>: \'<span class="hl-value">x</span>\' } <span class="hl-keyword">only</span> %}</span>'],
+            ["{% types { isOpen: 'bool' } %}", '<span class="hl-injection">{% <span class="hl-keyword">types</span> { <span class="hl-property">isOpen</span>: \'<span class="hl-value">bool</span>\' } %}</span>'],
+            ['{% guard function importmap %}{% endguard %}', '<span class="hl-injection">{% <span class="hl-keyword">guard</span> function importmap %}</span><span class="hl-injection">{% <span class="hl-keyword">endguard</span> %}</span>'],
+            ['{% if item.is %}', '<span class="hl-injection">{% <span class="hl-keyword">if</span> item.<span class="hl-property">is</span> %}</span>'],
+            ["{% set label = 'is not only' %}", '<span class="hl-injection">{% <span class="hl-keyword">set</span> label = \'<span class="hl-value">is not only</span>\' %}</span>'],
+            ['<p>is not only</p>', '&lt;<span class="hl-keyword">p</span>&gt;is not only&lt;/<span class="hl-keyword">p</span>&gt;'],
         ];
     }
 }
